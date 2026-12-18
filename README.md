@@ -1,170 +1,124 @@
-# ZIP's Discord Mod Installer
+﻿<p align="center">
+  <img src="build/icon_128.png" width="88" alt="ZIP logo">
+</p>
 
-Install Discord **client mods** and **userplugins** on Windows without running the usual git / pnpm steps by hand.
+<h1 align="center">ZIP's Discord Mod Installer</h1>
 
-ZIP's Discord Mod Installer can install **Vencord**, **Equicord**, **Endcord**, and **BetterDiscord**, add GitHub or local userplugins into those clients, and update, repair, or remove plugins you already have. It is a normal Windows app — not a developer-terminal workflow.
+<p align="center">
+  Install client mods, manage plugins and themes, and repair Discord after updates on Windows x64.
+</p>
 
-**Current version: 1.12.1**
+<p align="center">
+  <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases"><strong>Download for Windows</strong></a>
+  &nbsp; · &nbsp; <a href="#getting-started">Getting started</a>
+  &nbsp; · &nbsp; <a href="#repair-after-a-discord-update">Repair guide</a>
+  &nbsp; · &nbsp; <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues">Report a problem</a>
+</p>
 
-## Features
+![Marketplace showing enabled and disabled plugins across Endcord, Equicord and Vencord](docs/marketplace.png)
 
-- **Plugins**
-  - Install userplugins from one or more GitHub URLs, or from a local folder
-  - Multi-plugin install (one URL per line)
-  - Name conflicts: overwrite, update, skip, or abort
-  - **Manage plugins**: update (git pull), repair (rebuild + inject), uninstall (**plugin only** — client mod stays)
-  - Auto plugin name from GitHub URL / folder (editable)
-- **Client mods**
-  - Install **Vencord**, **Equicord**, **Endcord**, **BetterDiscord**
-  - **Custom** client mod from any git URL (Vencord-style: `pnpm build` + `pnpm inject`)
-  - Official Windows installer when available, or source build + inject
-  - **Repair inject** after Discord updates
-- **Runtime**
-  - Auto-closes Discord before build/inject and reopens the selected channel after
-  - Backs up client settings before rebuild so plugin options are kept when possible
-  - Detect screen: install missing **git**, **Node.js**, **pnpm** (winget / corepack / npm)
-  - Full install log kept on failure, with **Copy log**, **Copy error**, and **Copy error + log** on every log panel
-  - In-app check for a newer release of this installer
-  - Works for any Windows user (`%USERPROFILE%` / AppData — no hard-coded usernames)
+## Getting started
 
-## Requirements
+Choose a build from [GitHub Releases](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases).
 
-- Windows 10 or Windows 11, 64-bit
-- Discord desktop (Stable, PTB, or Canary)
-- Internet for downloads and clones
+| Build | Best for | App updates |
+| --- | --- | --- |
+| **Setup** | Regular use with Start menu and shortcut options | Checks for signed releases and installs verified updates on exit |
+| **Portable** | Running directly from an EXE | Download a newer EXE manually |
 
-For **source builds** and **userplugins** the app needs **git**, **Node.js**, and **pnpm**. It looks in PATH and common folders, can install missing tools from Detect, and runs `node.exe` / `git.exe` with full paths so spaces under `Program Files` do not break builds.
+Both builds use local folders for settings, backups and client files. The Windows builds are self-signed, so Windows may display an unknown-publisher warning. Check the download source before running either file.
 
-Official client-installer mode mainly needs Discord and a network connection.
+1. Install Discord desktop and open it once.
+2. Launch ZIP and select **Stable**, **PTB** or **Canary**. Use one client mod per channel.
+3. Open **Tools & detect** to check your installation. Source builds require Git, Node.js and pnpm.
+4. Open **Install client mod**, choose your client and follow the prompts. If you already have a working mod, go straight to **Marketplace**.
+5. Check **Install to** before installing a plugin. The channel determines the destination. Catalog filters only change what you browse.
 
-## Installation
+> [!IMPORTANT]
+> Save your work before installing or repairing a client. Some operations close Discord. Only install code you trust. Format and dependency checks cannot guarantee safety or compatibility.
 
-1. Download the latest **Setup** installer from [GitHub Releases](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases/latest).
-2. Run `ZIPs-Discord-Mod-Installer-Setup-*.exe`.
-3. If SmartScreen appears: **More info** → confirm the file is from this GitHub project → **Run anyway**.
-4. Open **ZIP's Discord Mod Installer**.
+## Supported clients
 
-You do **not** need to clone this repo or run `build.bat` for normal use. Release EXEs are the supported path.
+| Client | Plugin support |
+| --- | --- |
+| Endcord, Equicord, Vencord | Bundled plugins, compatible Git repositories and local folders containing `index.ts` or `index.tsx` |
+| BetterDiscord | Store downloads and local `.plugin.js` files, with a shared plugins folder |
+| Custom | Compatible source projects with `build` and `inject` scripts and a Vencord-style plugin layout |
 
-## Quick start
+Plugins made for another client may fail to build or behave differently. Custom installations require manual verification in Discord.
 
-1. Fully quit Discord (including the tray icon) if you want a clean inject — the app also force-closes Discord when it injects.
-2. Open the installer.
-3. **Tools & detect**: install any missing tools, then **Rescan**.
-4. Choose:
-   - **Install client mod** — if you still need Vencord / Equicord / Endcord / BetterDiscord / Custom
-   - **Install plugin** — if the client mod is already there
-   - **Manage plugins** — update / repair / uninstall plugins already in the work folder
-5. For a plugin: paste GitHub URL(s) or pick a local folder that contains `index.ts` (or the plugin entry the client expects).
-6. Wait for the log to finish. Use **Copy log** / **Copy error** if something fails.
-7. Open Discord → **Settings → Plugins** → enable what you installed.
+## Marketplace and Plugin Library
 
-## Sidebar
+Search all four catalogs together or filter by client. A bundled index keeps search and plugin details available offline. Downloads and catalog refreshes require internet access.
 
-| Section | What it does |
-|--------|----------------|
-| **Install plugin** | Target client + channel → plugin source → build & inject |
-| **Manage plugins** | List work-folder userplugins; update / repair / uninstall |
-| **Install client mod** | Official or source install of a client mod |
-| **Repair inject** | Rebuild + inject an existing source tree after a Discord update |
-| **Tools & detect** | Discord installs, detected mods, git / Node / pnpm |
-| **Diagnostics** | Quick status and links |
+Marketplace reads the selected client's Library status. **Manage** opens an existing plugin's card. A plugin listed under several catalogs can share the same status because each listing targets the same local client.
 
-## Discord close and reopen
+![Plugin Library showing a Git plugin with an enable switch, build status, update, repair and remove controls](docs/plugin-library.png)
 
-On plugin install, Manage actions, Repair inject, and source client inject, the app:
+- **Added** shows user plugin folders or BetterDiscord files. **Enabled**, **Disabled** and **All** include saved client settings.
+- **Update** pulls changes for Git plugins. Use **Replace** for local copies. Bundled plugins update with their client.
+- **Repair** rebuilds with existing plugin files. **Remove** backs up the selected plugin before removal.
+- **Themes** imports CSS files and manages enabled themes. Disable a theme before removing it.
 
-1. Force-closes Discord processes (Stable / PTB / Canary and related)
-2. Builds / injects
-3. Reopens the Discord channel you selected
+**Enabled** reflects saved settings. **Build verified** means the installer found the plugin in the checked build for that channel. Confirm runtime behavior inside Discord.
 
-If inject still fails, quit Discord from the tray yourself and try **Repair inject** again.
+## Repair after a Discord update
 
-## Endcord notes
+1. Open **Home** and review the detected client and channel.
+2. Choose **Fix all** to preview detected repairs, or open **Update & repair** to target one channel.
+3. For source clients, choose **Update & reinject**. ZIP preserves existing user plugins and checks the rebuilt files. If a separate installer opens, select **Install** for the same channel.
+4. For BetterDiscord, choose **Repair** in its official installer.
+5. Reopen Discord and check **Settings → Plugins**. Review **Diagnostics** if anything is missing.
 
-- Endcord’s inject opens **EndcordInstaller.exe**. When that window appears, click **Install** only.
-- **Uninstall** in that window removes the **whole client mod**, not a single plugin.
-- Manage → **Uninstall** in *this* app only deletes the plugin under `src/userplugins` and rebuilds. It does **not** uninject Endcord.
-- Local Endcord source builds may hit an upstream dual-list check (`betterRoleContext`). The installer soft-patches that check so userplugin builds can finish.
-
-## Userplugins
-
-Plugins go under the client source tree:
-
-```text
-%USERPROFILE%\DiscordPluginInstaller\<Client>\src\userplugins\
-```
-
-Then the client is rebuilt and injected.
-
-| Manage action | Effect |
-|---------------|--------|
-| **Update** | `git pull` when the plugin is a git clone, then rebuild + inject (local data files kept) |
-| **Repair** | Rebuild + inject without pulling |
-| **Uninstall** | Delete the plugin folder only, then rebuild + inject (**client mod stays**) |
-
-## Work folder
-
-```text
-%USERPROFILE%\DiscordPluginInstaller
-```
-
-Use **Open work folder** in the app to inspect clones and userplugins.
+**Cancel** stops supported downloads and builds. Protected writes must finish. Failed operations can restore managed plugin and build folders. Recovery does not reverse external installers, Git source changes, system tools or Discord updates.
 
 ## Troubleshooting
 
-### Windows blocks the EXE
+| Problem | What to check |
+| --- | --- |
+| Plugin missing in Discord | Verify the channel, check **Plugin Library** for build issues and confirm the plugin is enabled in Discord. |
+| Build fails | Open **Tools & detect**, check Git, Node.js and pnpm, then expand the technical log for the first error. |
+| Catalog looks outdated | The app uses its saved index when a provider is unavailable. Retry later with an internet connection. |
+| Settings change fails | Quit Discord completely, including its system tray icon, then retry. |
 
-Confirm the download is from this repo’s Releases, then **More info → Run anyway**. Builds are not code-signed yet.
+Open **Work folder** to find local source files, backups and history under `%USERPROFILE%\DiscordPluginInstaller`. Client settings and themes typically live under `%APPDATA%`.
 
-### Tools missing / `node` or `git` not found in the log
+When [reporting an issue](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues), include your app version, client, Discord channel, steps to reproduce and **Diagnostics → Copy diagnostics** output. Remove personal paths, tokens and private repository URLs from logs before sharing.
 
-Use **Tools & detect → Install**, accept UAC, **Rescan**. The app also runs Node/git via full paths and PATH shims so `Program Files` installs work for most users.
+## Development
 
-### Inject fails
+With Windows x64, Node.js, npm and Git installed, run these commands from the repository root.
 
-Let the app close Discord, or quit from the tray, then **Repair inject** or install again. On Endcord, finish **Install** in their installer window (never Uninstall there for a plugin-only change).
-
-### Plugin does not show in Discord
-
-Same channel you injected (Stable / PTB / Canary). **Settings → Plugins** → enable. Restart Discord once.
-
-### Log disappeared after a failure
-
-As of **1.12.1**, Repair inject and tool installs **keep the log** on failure. Use **Copy log** / **Copy error** / **Copy error + log**.
-
-### Lyrics only show the song title on Endcord
-
-Reinstall the Spotify Lyrics plugin so the Endcord compatibility patch can apply, enable it, and test with a track that has lyrics.
-
-### Official installer closed but nothing changed
-
-Complete every step in that installer. If needed, run **Install client mod** again with **Source build**.
-
-### Update banner never appears
-
-Publish a newer GitHub Release with the **Setup** EXE asset on [ZIPek3/ZIPs-Discord-Mod-Installer](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer).
-
-## Building a release (developers)
-
-```bat
-git clone https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer.git
-cd ZIPs-Discord-Mod-Installer
-build.bat
+```powershell
+npm ci
+npm start
 ```
 
-Upload the **Setup** EXE from `dist\` to a new GitHub Release.
+### Tests
 
-## Copyright and license
+```powershell
+node manager-test.cjs
+node features-test.cjs
+node plugin-test.cjs
+node client-source-test.cjs
+node catalog-test.cjs
+```
 
-Copyright © 2026 ZIP. All rights reserved.
+Use `node catalog-test.cjs --live` to check real plugin downloads in temporary folders. Run `npm run catalog:build` to regenerate the bundled index from upstream sources.
 
-ZIP's Discord Mod Installer is proprietary software. You may install and use the application for personal or business use. You may not copy, modify, reverse engineer, sell, sublicense, or redistribute the software without written permission from ZIP. See [LICENSE](LICENSE) for the complete terms.
+### Packaging and releases
 
-Third-party components remain the property of their respective owners and are covered by their own license terms. That includes Discord, Vencord, Equicord, Endcord, BetterDiscord, and any plugins or installers this application downloads or launches.
+The configured signing hook requires Windows SignTool and the private key matching `build/publisher.cer`. The repository contains the public certificate only. Keep private keys and signing credentials out of Git.
 
-## Version
+```powershell
+npm run dist -- --publish never
+```
 
-**1.12.1**
+The build writes Windows artifacts to `dist/`. For automatic updates, publish a GitHub release tagged `vX.Y.Z` with the matching Setup EXE, `.exe.sig`, `.exe.blockmap` and `latest.yml` from the same build. Include the Portable EXE for manual downloads.
 
-Includes: official + source client installs (Endcord included), userplugin install and multi-plugin, Manage update/repair/uninstall (plugin-only uninstall), Discord force-close and reopen, settings backup, PATH/tool shims for universal Windows installs, Endcord dual-list soft patch, copy log/error on all log panels, logs kept on repair failure, UI layout that fits standard window sizes, and release checks against this repository.
+## License and affiliation
+
+Copyright © 2026 ZIP. All rights reserved. Personal and business use is permitted under the [proprietary license](LICENSE). Third-party software remains subject to its own licenses.
+
+This project is independent and unaffiliated with Discord or the client mod maintainers.
+
