@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases/latest"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases/latest"><strong>Download Setup for Windows</strong></a>
   &nbsp; · &nbsp; <a href="#getting-started">Getting started</a>
   &nbsp; · &nbsp; <a href="#repair-after-a-discord-update">Repair guide</a>
   &nbsp; · &nbsp; <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues">Report a problem</a>
@@ -19,18 +19,11 @@
 
 ## Getting started
 
-Choose a build from [GitHub Releases](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases).
-
-| Build | Best for | App updates |
-| --- | --- | --- |
-| **Setup** | Regular use with Start menu and shortcut options | Checks for signed releases and installs verified updates on exit |
-| **Portable** | Running directly from an EXE | Download a newer EXE manually |
-
-Both builds use local folders for settings, backups and client files. The Windows builds are self-signed, so Windows may display an unknown-publisher warning. Check the download source before running either file.
+Download the **Setup EXE** from the [latest release](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases/latest). Windows may display an unknown-publisher warning because the installer is self-signed.
 
 1. Install Discord desktop and open it once.
-2. Launch ZIP and select **Stable**, **PTB** or **Canary**. Use one client mod per channel.
-3. Open **Tools & detect** to check your installation. Source builds require Git, Node.js and pnpm.
+2. Run Setup, launch ZIP and select **Stable**, **PTB** or **Canary**. Use one client mod per channel.
+3. Open **Tools & detect** to check your installation. Install any missing tools shown for your client.
 4. Open **Install client mod**, choose your client and follow the prompts. If you already have a working mod, go straight to **Marketplace**.
 5. Check **Install to** before installing a plugin. The channel determines the destination. Catalog filters only change what you browse.
 
@@ -41,9 +34,9 @@ Both builds use local folders for settings, backups and client files. The Window
 
 | Client | Plugin support |
 | --- | --- |
-| Endcord, Equicord, Vencord | Bundled plugins, compatible Git repositories and local folders containing `index.ts` or `index.tsx` |
+| Endcord, Equicord, Vencord | Bundled plugins and compatible user plugins |
 | BetterDiscord | Store downloads and local `.plugin.js` files, with a shared plugins folder |
-| Custom | Compatible source projects with `build` and `inject` scripts and a Vencord-style plugin layout |
+| Custom | Compatible client mods with a Vencord-style plugin layout |
 
 Plugins made for another client may fail to build or behave differently. Custom installations require manual verification in Discord.
 
@@ -68,11 +61,11 @@ Close older ZIP windows before starting a repair. Versions through 2.2.2 can kee
 
 1. Open **Home** and review the detected client and channel.
 2. Choose **Fix all** to preview detected repairs, or open **Update & repair** to target one channel.
-3. For source clients, choose **Update & reinject**. ZIP preserves existing user plugins and checks the rebuilt files. If a separate installer opens, select **Install** for the same channel.
+3. For Endcord, Equicord and Vencord, choose **Update & reinject**. ZIP preserves existing user plugins and checks the rebuilt files. If a separate installer opens, select **Install** for the same channel.
 4. For BetterDiscord, choose **Repair** in its official installer.
 5. Reopen Discord and check **Settings → Plugins**. Review **Diagnostics** if anything is missing.
 
-**Cancel** stops supported downloads and builds. Protected writes must finish. Failed operations can restore managed plugin and build folders. Recovery does not reverse external installers, Git source changes, system tools or Discord updates.
+**Cancel** stops supported downloads and builds. Protected writes must finish. Failed operations can restore managed plugin and build folders. Recovery does not reverse external installers, system tools or Discord updates.
 
 ## Troubleshooting
 
@@ -83,42 +76,9 @@ Close older ZIP windows before starting a repair. Versions through 2.2.2 can kee
 | Catalog looks outdated | The app uses its saved index when a provider is unavailable. Retry later with an internet connection. |
 | Settings change fails | Quit Discord completely, including its system tray icon, then retry. |
 
-Open **Work folder** to find local source files, backups and history under `%USERPROFILE%\DiscordPluginInstaller`. Client settings and themes typically live under `%APPDATA%`.
+Open **Work folder** to find backups and installation history under `%USERPROFILE%\DiscordPluginInstaller`. Client settings and themes typically live under `%APPDATA%`.
 
 When [reporting an issue](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues), include your app version, client, Discord channel, steps to reproduce and **Diagnostics → Copy diagnostics** output. Remove personal paths, tokens and private repository URLs from logs before sharing.
-
-## Development
-
-This public repository hosts Windows releases and documentation. The following instructions are for maintainers with access to the source project.
-
-With Windows x64, Node.js, npm and Git installed, run these commands from the repository root.
-
-```powershell
-npm ci
-npm start
-```
-
-### Tests
-
-```powershell
-node manager-test.cjs
-node features-test.cjs
-node plugin-test.cjs
-node client-source-test.cjs
-node catalog-test.cjs
-```
-
-Use `node catalog-test.cjs --live` to check real plugin downloads in temporary folders. Run `npm run catalog:build` to regenerate the bundled index from upstream sources.
-
-### Packaging and releases
-
-The configured signing hook requires Windows SignTool and the private key matching `build/publisher.cer`. The repository contains the public certificate only. Keep private keys and signing credentials out of Git.
-
-```powershell
-npm run dist -- --publish never
-```
-
-The build writes Windows artifacts to `dist/`. For automatic updates, publish a GitHub release tagged `vX.Y.Z` with the matching Setup EXE, `.exe.sig`, `.exe.blockmap` and `latest.yml` from the same build. Include the Portable EXE for manual downloads.
 
 ## License and affiliation
 
