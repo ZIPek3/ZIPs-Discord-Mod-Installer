@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="build/icon_128.png" width="88" alt="ZIP logo">
 </p>
 
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases"><strong>Download for Windows</strong></a>
+  <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/releases/latest"><strong>Download for Windows</strong></a>
   &nbsp; · &nbsp; <a href="#getting-started">Getting started</a>
   &nbsp; · &nbsp; <a href="#repair-after-a-discord-update">Repair guide</a>
   &nbsp; · &nbsp; <a href="https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues">Report a problem</a>
@@ -64,6 +64,8 @@ Marketplace reads the selected client's Library status. **Manage** opens an exis
 
 ## Repair after a Discord update
 
+Close older ZIP windows before starting a repair. Versions through 2.2.2 can keep the Discord archive locked after an update.
+
 1. Open **Home** and review the detected client and channel.
 2. Choose **Fix all** to preview detected repairs, or open **Update & repair** to target one channel.
 3. For source clients, choose **Update & reinject**. ZIP preserves existing user plugins and checks the rebuilt files. If a separate installer opens, select **Install** for the same channel.
@@ -86,6 +88,8 @@ Open **Work folder** to find local source files, backups and history under `%USE
 When [reporting an issue](https://github.com/ZIPek3/ZIPs-Discord-Mod-Installer/issues), include your app version, client, Discord channel, steps to reproduce and **Diagnostics → Copy diagnostics** output. Remove personal paths, tokens and private repository URLs from logs before sharing.
 
 ## Development
+
+This public repository hosts Windows releases and documentation. The following instructions are for maintainers with access to the source project.
 
 With Windows x64, Node.js, npm and Git installed, run these commands from the repository root.
 
